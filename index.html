@@ -1,0 +1,410 @@
+<!-- Revalina Erica Permatasari -->
+<!-- 5027241007 -->
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Farming </title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1B5299;
+      --secondary: #694D75;
+      --dark: #331832;
+      --light: #9FC2CC;
+      --cream: #F1ECCE;
+      --success: #28a745;
+      --warning: #ffc107;
+      --danger: #dc3545;
+      --info: #17a2b8;
+    }
+
+    body {
+      background: linear-gradient(135deg, var(--cream) 0%, #f8f9fa 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+    }
+
+    .dashboard-header {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--secondary) 100%);
+      color: white;
+      padding: 2rem 0;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 20px rgba(51, 24, 50, 0.3);
+    }
+
+    .dashboard-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin: 0;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .dashboard-subtitle {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-top: 0.5rem;
+    }
+
+    .sensor-card {
+      background: white;
+      border-radius: 0.9375rem;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 0.5rem 1.5rem rgba(0,0,0,0.1);
+      border: none;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 14rem; /* samain tinggi */
+    }
+
+    .sensor-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+
+    .sensor-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 5px;
+      border-radius: 0 5px 5px 0;
+    }
+
+    .sensor-card.primary::before { background: var(--primary); }
+    .sensor-card.success::before { background: var(--success); }
+    .sensor-card.info::before { background: var(--info); }
+    .sensor-card.warning::before { background: var(--warning); }
+    .sensor-card.danger::before { background: var(--danger); }
+
+    .sensor-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: white;
+      margin-bottom: 1rem;
+    }
+
+    .sensor-icon.primary { background: linear-gradient(135deg, var(--primary), #2563eb); }
+    .sensor-icon.success { background: linear-gradient(135deg, var(--success), #22c55e); }
+    .sensor-icon.info { background: linear-gradient(135deg, var(--info), #06b6d4); }
+    .sensor-icon.warning { background: linear-gradient(135deg, var(--warning), #f59e0b); }
+    .sensor-icon.danger { background: linear-gradient(135deg, var(--danger), #ef4444); }
+
+    .sensor-label {
+      font-size: 0.85rem;
+      color: #6c757d;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    .sensor-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .sensor-unit {
+      font-size: 0.9rem;
+      color: #6c757d;
+      font-weight: 500;
+    }
+
+    .progress-custom {
+      height: 8px;
+      border-radius: 10px;
+      background-color: #e9ecef;
+      margin-top: 1rem;
+      overflow: hidden;
+    }
+
+    .progress-bar-custom {
+      height: 100%;
+      border-radius: 10px;
+      transition: width 0.6s ease;
+    }
+
+    .progress-bar-custom.primary { background: linear-gradient(90deg, var(--primary), #2563eb); }
+    .progress-bar-custom.success { background: linear-gradient(90deg, var(--success), #22c55e); }
+    .progress-bar-custom.info { background: linear-gradient(90deg, var(--info), #06b6d4); }
+    .progress-bar-custom.warning { background: linear-gradient(90deg, var(--warning), #f59e0b); }
+    .progress-bar-custom.danger { background: linear-gradient(90deg, var(--danger), #ef4444); }
+
+    .status-indicator {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 10px rgba(40, 167, 69, 0.5);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(40, 167, 69, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0); }
+    }
+
+    .stats-summary {
+      background: white;
+      border-radius: 15px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: #6c757d;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    @media (max-width: 768px) {
+      .dashboard-title { font-size: 2rem; }
+      .sensor-value { font-size: 1.5rem; }
+      .stat-number { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-header">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <h1 class="dashboard-title">
+            <i class="fas fa-seedling me-3"></i>Smart Farming
+          </h1>
+          <p class="dashboard-subtitle mb-0">
+            Sistem Monitoring Pertanian Cerdas Real-time
+          </p>
+        </div>
+        <div class="col-md-4 text-md-end">
+          <div class="d-flex align-items-center justify-content-md-end">
+            <div class="status-indicator me-2"></div>
+            <span class="text-light">Status: Online</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Summary Stats -->
+    <div class="stats-summary">
+      <div class="row">
+        <div class="col-md-3 col-6">
+          <div class="stat-item">
+            <div class="stat-number">10</div>
+            <div class="stat-label">Total Sensor</div>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="stat-item">
+            <div class="stat-number">10</div>
+            <div class="stat-label">Aktif</div>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="stat-item">
+            <div class="stat-number">98%</div>
+            <div class="stat-label">Uptime</div>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="stat-item">
+            <div class="stat-number">Normal</div>
+            <div class="stat-label">Status</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sensor Cards -->
+    <div class="row">
+      <!-- Kelembaban (RH) -->
+      <div class="col-6 col-md-6 col-lg-4">
+        <div class="sensor-card primary">
+          <div class="status-indicator"></div>
+          <div class="sensor-icon primary">
+            <i class="fas fa-tint"></i>
+          </div>
+          <div class="sensor-label">Kelembaban (RH)</div>
+          <div class="sensor-value">54 <span class="sensor-unit">%</span></div>
+          <div class="progress-custom">
+            <div class="progress-bar-custom primary" style="width: 54%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TDS -->
+      <div class="col-6 col-md-6 col-lg-4">
+        <div class="sensor-card success">
+          <div class="status-indicator"></div>
+          <div class="sensor-icon success">
+            <i class="fas fa-flask"></i>
+          </div>
+          <div class="sensor-label">TDS</div>
+          <div class="sensor-value">400 <span class="sensor-unit">ppm</span></div>
+          <div class="progress-custom" style="visibility:hidden">
+            <div class="progress-bar-custom success" style="width:0"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kekeruhan (Turbid) -->
+      <div class="col-6 col-md-6 col-lg-4">
+        <div class="sensor-card info">
+          <div class="status-indicator"></div>
+          <div class="sensor-icon info">
+            <i class="fas fa-eye"></i>
+          </div>
+          <div class="sensor-label">Kekeruhan (Turbid)</div>
+          <div class="sensor-value">18 <span class="sensor-unit">NTU</span></div>
+          <div class="progress-custom">
+            <div class="progress-bar-custom info" style="width:18%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Temperatur Air (WTemp) -->
+      <div class="col-6 col-md-6 col-lg-4">
+        <div class="sensor-card warning">
+          <div class="status-indicator"></div>
+          <div class="sensor-icon warning">
+            <i class="fas fa-thermometer-half"></i>
+          </div>
+          <div class="sensor-label">Temperatur Air (WTemp)</div>
+          <div class="sensor-value">25 <span class="sensor-unit">°C</span></div>
+          <div class="progress-custom" style="visibility:hidden">
+            <div class="progress-bar-custom warning" style="width:0"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aliran Air (WFlow) -->
+      <div class="col-6 col-md-6 col-lg-4">
+        <div class="sensor-card danger">
+          <div class="status-indicator"></div>
+          <div class="sensor-icon danger">
+            <i class="fas fa-water"></i>
+          </div>
+          <div class="sensor-label">Aliran Air (WFlow)</div>
+          <div class="sensor-value">34</div>
+          <div class="progress-custom" style="visibility:hidden">
+            <div class="progress-bar-custom danger" style="width:0"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Oksigen Terlarut -->
+      <div class="col-6 col-md-6 col-lg-4">
+        <div class="sensor-card primary">
+          <div class="status-indicator"></div>
+          <div class="sensor-icon primary">
+            <i class="fas fa-wind"></i>
+          </div>
+          <div class="sensor-label">Oksigen Terlarut (Diss Oxygen)</div>
+          <div class="sensor-value">10 <span class="sensor-unit">ppm</span></div>
+          <div class="progress-custom" style="visibility:hidden">
+            <div class="progress-bar-custom primary" style="width:0"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Intensitas Cahaya -->
+      <div class="col-6 col-md-6 col-lg-4">
+        <div class="sensor-card success">
+          <div class="status-indicator"></div>
+          <div class="sensor-icon success">
+            <i class="fas fa-sun"></i>
+          </div>
+          <div class="sensor-label">Intensitas Cahaya (Lux)</div>
+          <div class="sensor-value">100 <span class="sensor-unit">Lux</span></div>
+          <div class="progress-custom" style="visibility:hidden">
+            <div class="progress-bar-custom success" style="width:0"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Temperatur Udara -->
+      <div class="col-6 col-md-6 col-lg-4">
+        <div class="sensor-card info">
+          <div class="status-indicator"></div>
+          <div class="sensor-icon info">
+            <i class="fas fa-temperature-high"></i>
+          </div>
+          <div class="sensor-label">Temperatur Udara (AmTemp)</div>
+          <div class="sensor-value">34 <span class="sensor-unit">°C</span></div>
+          <div class="progress-custom">
+            <div class="progress-bar-custom info" style="width:68%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EC -->
+      <div class="col-6 col-md-6 col-lg-4">
+        <div class="sensor-card warning">
+          <div class="status-indicator"></div>
+          <div class="sensor-icon warning">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <div class="sensor-label">EC</div>
+          <div class="sensor-value">2</div>
+          <div class="progress-custom" style="visibility:hidden">
+            <div class="progress-bar-custom warning" style="width:0"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PH -->
+      <div class="col-6 col-md-6 col-lg-4">
+        <div class="sensor-card danger">
+          <div class="status-indicator"></div>
+          <div class="sensor-icon danger">
+            <i class="fas fa-vial"></i>
+          </div>
+          <div class="sensor-label">PH</div>
+          <div class="sensor-value">7.1</div>
+          <div class="progress-custom" style="visibility:hidden">
+            <div class="progress-bar-custom danger" style="width:0"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
